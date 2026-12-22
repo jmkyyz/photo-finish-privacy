@@ -3,62 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Finish privacy policy</title>
+<title>Photo Finish: you choose from similar photos</title>
+<meta name="description" content="An iPhone app for the fifty near-identical shots you meant to sort. It finds the photos that look alike and you pick the keepers. It never chooses for you, and nothing leaves your phone.">
+<meta property="og:title" content="Photo Finish">
+<meta property="og:description" content="Fall in love with your photos again. An iPhone app that finds the photos that look alike, and lets you pick the keepers.">
+<meta property="og:image" content="https://photofinishapp.ca/img/home.jpg">
+<meta property="og:url" content="https://photofinishapp.ca">
+<link rel="icon" href="img/icon.png">
 <style>
-:root { color-scheme: light dark; }
-body { margin: 0; background: #EDF1F0; color: #1B2221; font: 17px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
-h1 { font-size: 34px; line-height: 1.15; margin: 0 0 4px; }
-h2 { font-size: 21px; margin: 36px 0 0; }
-p, ul { margin: 12px 0 0; } ul { padding-left: 22px; } li { margin-top: 6px; }
-h1 + p { color: #4A5454; }
-@media (prefers-color-scheme: dark) { body { background: #232827; color: #ECF0EF; } h1 + p { color: #B4BCBA; } }
+:root {
+  --paper: #FBF7EE; --ink: #3A3350; --pencil: #FFCC3D; --coral: #FF7A70;
+  --text: #fff; --soft: rgba(255,255,255,.8); --glass: rgba(255,255,255,.14); --edge: rgba(255,255,255,.28);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text);
+  font: 18px/1.55 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(900px 700px at 12% 0%, #C0566F 0%, transparent 60%),
+    radial-gradient(900px 800px at 95% 18%, #2E7C9E 0%, transparent 60%),
+    radial-gradient(1000px 900px at 30% 70%, #5B3E9C 0%, transparent 65%),
+    radial-gradient(900px 800px at 90% 100%, #1F6E7A 0%, transparent 60%),
+    #3A2D73;
+  background-attachment: fixed;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 0 22px 60px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(44px, 8vw, 76px); }
+h2 { font-size: clamp(30px, 5vw, 44px); }
+h3 { font-size: 22px; }
+p { margin: 12px 0 0; }
+a { color: var(--pencil); }
+
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center; padding: 56px 0 30px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; margin-bottom: 26px; }
+.brand img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.lede { font-size: 22px; color: var(--soft); max-width: 30em; }
+.squiggle { display: block; width: 190px; height: 14px; margin-top: 10px; }
+.cta { display: inline-block; margin-top: 26px; padding: 15px 26px; border-radius: 999px; background: var(--pencil); color: #1d1a12; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+.small { font-size: 15px; color: var(--soft); }
+
+.phones { position: relative; height: 560px; }
+.phone { position: absolute; width: 250px; border-radius: 38px; border: 7px solid #17131f; box-shadow: 0 24px 50px rgba(0,0,0,.45); overflow: hidden; background: #17131f; }
+.phone img { display: block; width: 100%; }
+.phone.a { left: 4%; top: 30px; transform: rotate(-5deg); }
+.phone.b { right: 2%; top: 0; transform: rotate(4deg); }
+
+.glass { background: var(--glass); border: 1px solid var(--edge); border-radius: 28px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+section { margin-top: 70px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.card { padding: 26px 24px 28px; }
+.card p { color: var(--soft); font-size: 17px; }
+
+/* Drawn prints, like the ones in the app's introduction. */
+.scene { height: 150px; display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 14px; }
+.print { position: relative; width: 74px; height: 92px; padding: 5px 5px 8px; background: var(--paper); box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.print i { display: block; width: 100%; height: 100%; background: linear-gradient(#FFB36B 0%, #FF7D6B 38%, #C2577D 58%, #2E709E 58%, #1C4F78 100%); position: relative; overflow: hidden; }
+.print i::after { content: ""; position: absolute; left: 50%; top: 30%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #FFEDB3; }
+.print.l { transform: rotate(-7deg); } .print.r { transform: rotate(6deg); }
+.print.out { opacity: .55; }
+.print svg { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); overflow: visible; }
+.pill { display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 999px; color: var(--coral); font-weight: 700; }
+
+.steps { counter-reset: step; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; margin-top: 26px; }
+.steps ol { list-style: none; margin: 0; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 22px 58px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--pencil); color: #1d1a12; font-weight: 800; display: grid; place-items: center; }
+.steps li p { color: var(--soft); margin-top: 4px; }
+.steps .phone { position: static; margin: 0 auto; transform: rotate(-2deg); }
+
+.list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 30px; margin-top: 24px; padding: 0; list-style: none; }
+.list li { padding-left: 30px; position: relative; color: var(--soft); }
+.list li b { color: #fff; }
+.list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 16px; height: 9px; border-left: 3px solid var(--pencil); border-bottom: 3px solid var(--pencil); transform: rotate(-45deg); }
+
+.price { padding: 34px; text-align: center; }
+.price p { color: var(--soft); max-width: 34em; margin-left: auto; margin-right: auto; }
+
+.letter { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 44px clamp(22px, 6vw, 64px) 48px; max-width: 760px; margin: 26px auto 0; box-shadow: 0 24px 50px rgba(0,0,0,.35); transform: rotate(-.6deg); position: relative; }
+.letter::before { content: ""; position: absolute; left: 50%; top: -14px; width: 110px; height: 30px; margin-left: -55px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.6); transform: rotate(-2deg); backdrop-filter: blur(4px); }
+.letter h2 { font-size: clamp(26px, 4vw, 36px); }
+.letter .sub { color: #6c6484; font-size: 19px; margin-top: 6px; }
+.letter p { margin-top: 15px; }
+.letter a { color: #7a4bd0; }
+.letter .sig { font-size: 28px; font-weight: 800; margin-top: 10px; }
+
+footer { margin-top: 70px; padding: 26px 0 10px; border-top: 1px solid var(--edge); display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; font-size: 16px; color: var(--soft); }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .phones { height: 470px; max-width: 420px; margin: 0 auto; width: 100%; }
+  .phone { width: 205px; border-radius: 32px; }
+  .three, .steps, .list { grid-template-columns: 1fr; }
+  section { margin-top: 54px; }
+}
 </style>
 </head>
 <body>
 <main>
-<h1>Photo Finish privacy policy</h1>
-<p>Effective 7 December 2026</p>
-<p>Photo Finish is an iPhone app that helps you choose between photos that look alike. It is made by an independent developer ("I", "me").</p>
-<p><strong>The short version: Photo Finish collects nothing. Your photos, and everything the app works out about them, stay on your iPhone.</strong></p>
-<h2>What the app can see</h2>
-<p>Photo Finish asks for access to your photo library. It needs the whole library because it compares photos with each other to find the ones that look alike, and because it deletes the ones you choose to delete.</p>
-<p>It reads your photos and a few details about them: when each was taken, its size and dimensions, and whether it is a Live Photo, part of a burst or a Favourite. It does not use where a photo was taken.</p>
-<h2>What the app stores on your iPhone</h2>
-<ul>
-<li><strong>Your choices:</strong> which photos you kept, which are waiting in the delete queue, which you deleted, and your progress.</li>
-<li><strong>A fingerprint of each photo:</strong> a list of numbers that describes how a photo looks, used only to compare it with others. A photo can't be rebuilt from it.</li>
-<li><strong>Copies of some photos,</strong> so groups are ready to sort when you're offline. You choose how much space these may use, and they are removed as you sort.</li>
-<li><strong>Your settings.</strong></li>
-</ul>
-<p>All of this is kept in the app's own storage on your iPhone. Deleting the app removes it.</p>
-<p>If you back up your iPhone to iCloud or a computer, your choices and settings are included in that backup, like any app's data. The backup is yours and is handled by Apple under your Apple account. The fingerprints and offline copies are left out of backups.</p>
-<h2>What the app collects</h2>
-<p>Nothing. Photo Finish has no accounts, no analytics, no advertising and no code from other companies. It makes no connections of its own to the internet. I never receive your photos, their fingerprints, your choices or any record of how you use the app.</p>
-<h2>iCloud Photos</h2>
-<p>If you use iCloud Photos, some full-size photos are stored in iCloud and not on your iPhone. When Photo Finish needs one, Apple's Photos system downloads it under your Apple account, the same way the Photos app does. Photo Finish has no server and takes no part in that transfer.</p>
-<h2>Changes the app makes to your library</h2>
-<p>Only the ones you ask for:</p>
-<ul>
-<li><strong>Deleting.</strong> Photos are deleted only when you empty the delete queue and confirm it when your iPhone asks. They go to Recently Deleted in the Photos app, where Apple keeps them for 30 days.</li>
-<li><strong>Favourites.</strong> A photo is marked or unmarked as a Favourite only when you tap the heart.</li>
-<li><strong>Rotating.</strong> A photo is rotated only when you choose Rotate. Photos can undo it with Revert.</li>
-<li><strong>Keepers album.</strong> If you turn this on in Settings, the app keeps an album in Photos of the photos you chose.</li>
-</ul>
-<p>If you use an iCloud Shared Photo Library, deleting a shared photo removes it for everyone in that library.</p>
-<h2>Sharing</h2>
-<p>A photo leaves the app only when you choose Share or Ask a friend, and it goes only where you send it. Shared copies have their location removed; the date and camera details stay. The Ask a friend picture is drawn fresh and carries no details from the original photos. What happens to something after you send it is up to the app or person you sent it to.</p>
-<h2>What Apple may tell me</h2>
-<p>If you have agreed in your iPhone's settings to share analytics with app developers, Apple gives me anonymous, combined figures about crashes and how often the app is used. They don't identify you, and they include nothing about your photos. You can turn this off in Settings → Privacy &amp; Security → Analytics &amp; Improvements.</p>
-<p>If you buy the app or anything in it, the purchase is handled by Apple. I don't receive your name, email or payment details.</p>
-<h2>Children</h2>
-<p>Photo Finish is not directed at children, and it collects no information from anyone of any age.</p>
-<h2>Your rights</h2>
-<p>Because I hold no information about you, there is nothing for me to show you, correct or delete. Everything the app knows is on your own iPhone, and deleting the app erases it. Your photos are not affected.</p>
-<h2>Changes to this policy</h2>
-<p>If this policy changes, the new version will be posted on this page with a new date. If the app ever begins to collect anything, the policy and the app's App Store privacy details will say so before it happens.</p>
-<h2>Contact</h2>
-<p>Questions about privacy or the app: support@photofinishapp.ca</p>
+
+<header class="hero">
+  <div>
+    <div class="brand"><img src="img/icon.png" alt=""> Photo Finish</div>
+    <h1>Fall in love with your photos again</h1>
+    <svg class="squiggle" viewBox="0 0 190 14" aria-hidden="true"><path d="M3 8 C 20 2, 30 13, 48 7 S 78 2, 96 8 S 126 13, 144 6 S 174 3, 187 8" fill="none" stroke="#FFCC3D" stroke-width="4" stroke-linecap="round"/></svg>
+    <p class="lede">Fifty shots of the same sunset, and you meant to keep one. Photo Finish finds the photos that look alike, and you pick the keepers. It never chooses for you.</p>
+    <a class="cta" href="#why">Coming soon to the App Store</a>
+    <p class="small">For iPhone, iOS 26 or later. Free to start.</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone a"><img src="img/home.jpg" alt=""></div>
+    <div class="phone b"><img src="img/sorting.jpg" alt=""></div>
+  </div>
+</header>
+
+<section>
+  <div class="three">
+    <div class="card glass">
+      <div class="scene">
+        <div class="print l out"><i></i><svg viewBox="0 0 100 120"><path d="M22 28 L78 92 M78 28 L22 92" stroke="#FF7A70" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>
+        <div class="print"><i></i><svg viewBox="0 0 100 120"><path d="M50 6 C 86 4, 97 30, 95 62 C 93 100, 70 116, 46 114 C 14 112, 4 86, 6 56 C 8 22, 24 8, 56 8" stroke="#FFCC3D" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+        <div class="print r out"><i></i><svg viewBox="0 0 100 120"><path d="M22 28 L78 92 M78 28 L22 92" stroke="#FF7A70" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>
+      </div>
+      <h3>You do the choosing</h3>
+      <p>No “best shot” picked for you and no automatic clean-up. You look at each small group and decide.</p>
+    </div>
+    <div class="card glass">
+      <div class="scene" style="flex-direction:column">
+        <div class="print l" style="width:62px;height:76px"><i></i></div>
+        <div class="pill glass">🗑 3 to delete</div>
+      </div>
+      <h3>Nothing is deleted by surprise</h3>
+      <p>Photos you discard wait in a queue until you empty it. After that they sit in Recently Deleted for 30 days.</p>
+    </div>
+    <div class="card glass">
+      <div class="scene">
+        <svg width="92" height="110" viewBox="0 0 92 110" aria-hidden="true"><rect x="12" y="46" width="68" height="56" rx="12" fill="#FFCC3D"/><path d="M26 46 V32 a20 20 0 0 1 40 0 V46" fill="none" stroke="#FFCC3D" stroke-width="9" stroke-linecap="round"/><circle cx="46" cy="72" r="7" fill="#3A3350"/></svg>
+      </div>
+      <h3>Your photos stay on your phone</h3>
+      <p>No account, no ads, no tracking. Nothing is ever uploaded: all the looking is done on your iPhone.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>A little at a time</h2>
+  <div class="steps">
+    <ol>
+      <li><h3>It finds the look-alikes</h3><p>The retakes, the near-misses and the “one more to be safe” shots, gathered into small groups.</p></li>
+      <li><h3>You pick the keepers</h3><p>Tap or flick. Keep one, keep three, keep them all. Today’s roll is twelve groups, enough for a coffee.</p></li>
+      <li><h3>The rest wait in a queue</h3><p>Empty it when you’re ready, and your iPhone asks you to confirm.</p></li>
+    </ol>
+    <div class="phone"><img src="img/games.jpg" alt="The Games page in Photo Finish"></div>
+  </div>
+</section>
+
+<section>
+  <h2>More in the box</h2>
+  <ul class="list">
+    <li><b>Tiny copies.</b> Finds small copies of photos you still have full-size, so you can clear them in one go.</li>
+    <li><b>Screenshots.</b> One at a time: swipe to keep, swipe to discard.</li>
+    <li><b>Pick a year,</b> start with your biggest groups, or see what you took on this day.</li>
+    <li><b>Keepers.</b> The photos you chose, gathered on a page of their own.</li>
+    <li><b>Four small games</b> played with your own photos, for when sorting feels like work.</li>
+    <li><b>A warning</b> whenever you’re about to keep only a much smaller copy of a photo.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="price glass">
+    <h2>Free to start</h2>
+    <p>The first 500 photos you delete are free, and sorting is always free. After that, one purchase unlocks the app for good, for you and your family. There is no subscription.</p>
+  </div>
+</section>
+
+<section id="why">
+  <article class="letter">
+    <h2>Why I made Photo Finish</h2>
+    <p class="sub">Or how I learned to love my photo library again</p>
+    <p>About 15 years ago while on a trip in China, my wife and I came across a pond teeming with the most colourful koi fish I’d ever seen.</p>
+    <p>So, I grabbed my camera and started shooting. And shooting. And shooting. Fifty-plus shots of koi in all. I’ll only keep a few of those pics once I’m done sorting my trip photos, I naively told myself.</p>
+    <p>Over the years when scrolling through my photo library, I’d invariably come across that wall of koi.</p>
+    <p>Or the roughly 60 photos I felt compelled to take of a fireworks event in Vancouver 20 years ago, the 38 snaps of my young daughter on a pony or my 42 variations on the theme of cloud-shrouded mountains along the Coquihalla.</p>
+    <p>Each block of photos left me exhausted, an unpleasant reminder of years of procrastination and the task I’d have to undertake at some point.</p>
+    <p>But not today. Swipe up, and on to something else.</p>
+    <p>I’ve long wanted a fun way to sort my immense photo library of tens of thousands of pics. I’ve experimented with other tools that promise to eradicate duplicates. But the idea of handing my memories over to an algorithm terrified me. What if it deletes something it shouldn’t?</p>
+    <p>So why not build an app myself? I’m a business journalist by training, not a developer. But over the past year or so I’ve used Claude Code to address a number of pain points in my work life, related to research, data extraction and project management.</p>
+    <p>(By the way, while AI helped me build Photo Finish, there is no AI in the app, and nothing in the app makes choices for you. Photo Finish uses Apple’s own tools, on your phone, to spot photos that look alike. Your photos never leave your phone, and every choice is yours.)</p>
+    <p>Digital clutter, especially my unwieldy photo library, is a fixable pain point in my life that, once resolved, would bring me immense happiness. Better yet, the journey of decluttering the deepest reaches of my photo library could itself be rewarding.</p>
+    <p>Which is how Photo Finish came to life. It is a very personal project for me, and I’ve relished creating it, tearing it down, redesigning it and creating it again, fine-tuning it to what it is today.</p>
+    <p>I’ll keep at it, looking for ways to improve the experience. To date, I’ve cleared out thousands of photos by choosing the photos I really want to keep.</p>
+    <p>And that’s how I fell in love with my photo library again. I hope it does the same for you.</p>
+    <p>Drop me a line at <a href="mailto:support@photofinishapp.ca">support@photofinishapp.ca</a> and let me know what you like, and more importantly, what you don’t like.</p>
+    <p>Happy choosing!</p>
+    <p class="sig">Jason</p>
+  </article>
+</section>
+
+<footer>
+  <span>Photo Finish, an iPhone app made in Canada.</span>
+  <nav>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="mailto:support@photofinishapp.ca">Support</a>
+  </nav>
+</footer>
+
 </main>
 </body>
 </html>
